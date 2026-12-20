@@ -7,6 +7,7 @@ Watchcord is a Discord bridge designed for Asteroid OS. It allows users to conve
 - **Voice $\rightarrow$ Discord:** A seamless pipeline where spoken words become text on Discord.
 - **Hold-to-Talk Mechanic:** Natural, intuitive interaction for the user.
 - **Specific Targeting:** Unlike general bots that might spam, Watchcord focuses on one specific channel in a dedicated server.
+- **Scrolling Buffer:** The channel's output isn't spoken back; it provides a legible scrolling buffer of the channel history on the watch screen.
 
 ## Architecture Choice
 - **Discord Bot Approach:** We are using a proper Discord Bot (rather than a User Token) to keep the connection clean and independent.
