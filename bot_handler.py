@@ -1,0 +1,32 @@
+import discord
+from discord.ext import commands
+import asyncio
+
+class DiscordBotHandler:
+    def __init__(self, token, channel_id):
+        self.token = token
+        self.channel_id = channel_id
+        self.bot = commands.Bot(command_prefix='!', self.handle_errors=self.handle_errors)
+
+    async def handle_errors(self, error):
+        # Basic error handling for the bot
+        pass
+
+    async def connect(self):
+        await self.bot.start(self.token)
+
+    def send_message(self, text):
+        channel = self.bot.get_channel(self.channel_id)
+        if channel:
+            return await channel.send(text)
+        else:
+            # Fallback if channel isn't found yet
+            print(f"Channel {self.channel_id} not found.")
+
+    def handle_voic_tag(self, voice_data):
+        # This mimics the 'VOIC' tag from our project plan
+        return self.send_message(voice_data)
+
+# Example usage:
+# handler = DiscordBotHandler(token='YOUR_TOKEN', channel_id=123456789)
+# asyncio.run(handler.connect())
