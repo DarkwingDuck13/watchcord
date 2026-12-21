@@ -14,10 +14,10 @@ add_executable(watchcord
     src/resources.qrc
 )
 
-target_link_libraries(watchcord PRIVATE
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Quick
+target_link_libraries(watchcord PRIVATE 
+    Qt6::Core 
+    Qt6::Gui 
+    Qt6::Quick 
     Qt6::Network
 )
 
