@@ -1,0 +1,79 @@
+name: Build Watchcord
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-watch:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Download AsteroidOS Qt6 ARM Toolchain
+        run: |
+          wget -r -l1 -np -nd -A "oecore-meta-toolchain-qt6*armv7vehf*.sh" https://release.asteroidos.org/nightlies/sdk/
+          chmod +x oecore-meta-toolchain-qt6*.sh
+          ./oecore-meta-toolchain-qt6*.sh -y
+
+      - name: Cross-Compile Watch Client & Daemon
+        run: |
+          source /usr/local/oecore-x86_64/environment-setup-armv7vehf-neon-oe-linux-gnueabi
+          mkdir -p watch/build && cd watch/build
+          cmake .. -DCMAKE_INSTALL_PREFIX=/usr
+          make -j$(nproc)
+          make install DESTDIR=../../pkg
+
+      - name: Package IPK
+        run: |
+          mkdir -p pkg/CONTROL pkg/etc pkg/lib/systemd/system pkg/etc/systemd/system/multi-user.target.wants
+          cp watch/config/friday.conf pkg/etc/watchcord.conf
+          cp watch/systemd/friday-daemon.service pkg/lib/systemd/system/watchcord-daemon.service
+          ln -sf /lib/systemd/system/watchcord-daemon.service pkg/etc/systemd/system/multi-user.target.wants/watchcord-daemon.service
+
+          cat << 'EOF' > pkg/CONTROL/control
+          Package: watchcord
+          Version: 0.1.0
+          Section: user/utils
+          Priority: optional
+          Architecture: armv7vehf-neon
+          Maintainer: DarkwingDuck13
+          Description: Discord bridge for AsteroidOS
+          EOF
+
+          cat << 'EOF' > pkg/CONTROL/conffiles
+          /etc/watchcord.conf
+          EOF
+
+          cat << 'EOF' > pkg/CONTROL/postinst
+          #!/bin/sh
+          if [ -z "$D" ]; then
+            systemctl daemon-reload || true
+            systemctl enable watchcord-daemon.service || true
+            systemctl restart watchcord-daemon.service || true
+          fi
+          EOF
+
+          cat << 'EOF' > pkg/CONTROL/prerm
+          #!/bin/sh
+          if [ -z "$D" ]; then
+            systemctl stop watchcord-daemon.service || true
+            systemctl disable watchcord-daemon.service || true
+          fi
+          EOF
+
+          chmod 0755 pkg/CONTROL/postinst pkg/CONTROL/prerm
+
+          tar -czf control.tar.gz -C pkg/CONTROL .
+          rm -rf pkg/CONTROL
+          tar -czf data.tar.gz -C pkg .
+          echo "2.0" > debian-binary
+          ar -r watchcord.ipk debian-binary control.tar.gz data.tar.gz
+
+      - name: Upload IPK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: watchcord-ipk
+          path: watchcord.ipk

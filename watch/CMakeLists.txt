@@ -27,3 +27,4 @@ target_link_libraries(watchcord PRIVATE
 
 install(TARGETS watchcord-ping watchcord-ask watchcord-daemon watchcord RUNTIME DESTINATION bin)
 install(FILES watchcord.desktop DESTINATION share/applications)
+""",repo:
