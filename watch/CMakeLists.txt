@@ -8,10 +8,6 @@ set(CMAKE_AUTORCC ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick Network)
 
-add_executable(watchcord-ping src/main.cpp)
-add_executable(watchcord-ask src/friday_ask.cpp)
-add_executable(watchcord-daemon src/daemon.cpp)
-
 add_executable(watchcord
     src/ui_main.cpp
     src/ui_bridge.h
@@ -25,6 +21,6 @@ target_link_libraries(watchcord PRIVATE
     Qt6::Network
 )
 
-install(TARGETS watchcord-ping watchcord-ask watchcord-daemon watchcord RUNTIME DESTINATION bin)
+install(TARGETS watchcord RUNTIME DESTINATION bin)
 install(FILES watchcord.desktop DESTINATION share/applications)
 """,repo:

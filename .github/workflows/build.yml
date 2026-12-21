@@ -2,7 +2,7 @@ name: Build Watchcord
 
 on:
   push:
-    branches: [ "main", "master" ]
+    branches: [ "main", "master", "feature-discord-bridge" ]
   workflow_dispatch:
 
 jobs:
@@ -28,11 +28,9 @@ jobs:
 
       - name: Package IPK
         run: |
-          mkdir -p pkg/CONTROL pkg/etc pkg/lib/systemd/system pkg/etc/systemd/system/multi-user.target.wants
-          cp watch/config/friday.conf pkg/etc/watchcord.conf
-          cp watch/systemd/friday-daemon.service pkg/lib/systemd/system/watchcord-daemon.service
-          ln -sf /lib/systemd/system/watchcord-daemon.service pkg/etc/systemd/system/multi-user.target.wants/watchcord-daemon.service
-
+          mkdir -p pkg/CONTROL
+          cp watch/watchcord.desktop pkg/etc/watchcord.desktop
+          
           cat << 'EOF' > pkg/CONTROL/control
           Package: watchcord
           Version: 0.1.0
@@ -44,23 +42,20 @@ jobs:
           EOF
 
           cat << 'EOF' > pkg/CONTROL/conffiles
-          /etc/watchcord.conf
+          /etc/watchcord.desktop
           EOF
 
           cat << 'EOF' > pkg/CONTROL/postinst
           #!/bin/sh
           if [ -z "$D" ]; then
             systemctl daemon-reload || true
-            systemctl enable watchcord-daemon.service || true
-            systemctl restart watchcord-daemon.service || true
           fi
           EOF
 
           cat << 'EOF' > pkg/CONTROL/prerm
           #!/bin/sh
           if [ -z "$D" ]; then
-            systemctl stop watchcord-daemon.service || true
-            systemctl disable watchcord-daemon.service || true
+            # No specific prerm for UI app only
           fi
           EOF
 
