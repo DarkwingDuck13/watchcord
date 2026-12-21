@@ -2,32 +2,30 @@ import QtQuick 2.15
 import QtQuick.Controls 2.15
 import QtQuick.Layouts 1.15
 
-Window {
-    width: 180
-    height: 240
+Application {
+    id: root
     visible: true
-    title: "Discord"
+    width: 400
+    height: 400
 
-    ColumnLayout {
+    ListView {
+        id: messageList
         anchors.fill: parent
-        spacing: 5
-
-        Text {
-            text: "Watchcord"
-            font.bold: true
-            Layout.alignment: Qt.AlignHCenter
+        anchors.margins: 20
+        model: ListModel {
+            ListElement { text: "Message 1" }
+            ListElement { text: "Message 2" }
+            ListElement { text: "Message 3" }
+            ListElement { text: "Message 4" }
+            ListElement { text: "Message 5" }
         }
-
-        ListView {
-            id: messageList
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-            model: 0 // Will be updated by bridge logic
-            delegate: Text {
-                text: modelData
-                wrapMode: Text.WordWrap
-                width: parent.width - 10
-            }
+        delegate: Text {
+            text: model.text
+            padding: 10
+            horizontalAlignment: Text.AlignHCenter
         }
+        clip: true
+        currentIndex: messageList.count - 1
     }
 }
+""",repo:

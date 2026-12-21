@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Watchcord
+Comment=Discord bridge for Asteroid OS
+Exec=watchcord
+Icon=ios-mic-outline
+X-Asteroid-Center-Color=#00a09f
+X-Asteroid-Outer-Color=#000c0a
+Type=Application
+Categories=Utility;
