@@ -6,26 +6,29 @@ class DiscordBotHandler:
     def __init__(self, token, channel_id):
         self.token = token
         self.channel_id = channel_id
-        self.bot = commands.Bot(command_prefix='!', self.handle_errors=self.handle_errors)
+        # Added intents here as requested in Phase 2
+        intents = discord.Intents.default()
+        intents.message_content = True
+        self.bot = commands.Bot(command_prefix='!', intents=intents, self.handle_errors=self.handle_errors)
 
     async def handle_errors(self, error):
         # Basic error handling for the bot
         pass
 
     async def connect(self):
+        await self.bot.wait_until_ready()
         await self.bot.start(self.token)
 
-    def send_message(self, text):
+    async def send_message(self, text):
         channel = self.bot.get_channel(self.channel_id)
         if channel:
             return await channel.send(text)
         else:
-            # Fallback if channel isn't found yet
             print(f"Channel {self.channel_id} not found.")
 
-    def handle_voic_tag(self, voice_data):
+    async def handle_voic_tag(self, voice_data):
         # This mimics the 'VOIC' tag from our project plan
-        return self.send_message(voice_data)
+        return await self.send_message(voice_data)
 
 # Example usage:
 # handler = DiscordBotHandler(token='YOUR_TOKEN', channel_id=123456789)
