@@ -1,0 +1,47 @@
+# Python check: catches syntax errors and undefined names in the project's Python files.
+# Author: Claude (Anthropic)
+#
+# The AsteroidOS build does not look at Python, so without this workflow a broken .py file
+# would never fail any build. This one runs fast and prints the error lines near the end of
+# the log, where get_workflow_error_log picks them up.
+name: Python check
+
+on:
+  push:
+    paths:
+      - "**.py"
+      - ".github/workflows/python-check.yml"
+  pull_request:
+    paths:
+      - "**.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ruff
+        run: python -m pip install --quiet ruff
+
+      - name: Check Python files
+        run: |
+          files=$(git ls-files '*.py')
+          if [ -z "$files" ]; then
+            echo "No Python files in this repo."
+            exit 0
+          fi
+          echo "Checking:"
+          echo "$files"
+          echo "--- Syntax check ---"
+          python -m py_compile $files
+          echo "--- Undefined names and other real errors ---"
+          ruff check --select E9,F63,F7,F82 --output-format=concise $files
