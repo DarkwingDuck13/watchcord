@@ -23,4 +23,3 @@ target_link_libraries(watchcord PRIVATE
 
 install(TARGETS watchcord RUNTIME DESTINATION bin)
 install(FILES watchcord.desktop DESTINATION share/applications)
-""",repo:
