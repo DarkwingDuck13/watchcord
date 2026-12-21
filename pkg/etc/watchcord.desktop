@@ -1,3 +1,7 @@
-pkg/etc/watchcord.desktop (Created)
 === pkg/etc/watchcord.desktop ===
-[Paste the content of watch/watchcord.desktop here]
+[Desktop Entry]
+Type=Application
+Name=Watchcord
+Exec=watchcord
+Icon=watchcord
+Categories=Utility;
