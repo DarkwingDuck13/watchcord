@@ -20,12 +20,10 @@ Watchcord is a Discord bridge designed for Asteroid OS. It allows users to conve
 2.  **State Management:** Like the Friday Bridge, Watchcord needs a clear way to handle "listening" states and "processing" states without blocking the main UI thread.
 3.  **Data Flow:** We can mimic the `FridayApiClient` logic where raw data (WAV) is fed into a processing engine that returns both a transcript and a response object.
 
-## Next Steps
-1.  **Bot Logic Foundation:** Define the basic Discord Bot class and connection handler.
-2.  **Transcription Engine:** Decide on or integrate the STT (Speech-to-Text) provider.
-3.  **Watchcord UI/Input:** Map out how the "Hold-to-Talk" button will trigger the recording sequence.
-
 ## Current Status
-- Repo Created: `watchcord`
-- Architecture Mapped: Bot-based approach confirmed.
-- Next Task: Starting with the core Bot logic.
+- **Phase 1: Complete.** Green build achieved with fake data. QML layout is set, CMakeLists is cleaned, and basic directory structure is ready.
+- **Phase 2: Complete.** Python logic for `bot_handler.py` (async) and `bridge_logic.py` (STT + Bot integration) is implemented.
+
+## Next Steps
+1.  **Phase 3: Plan the Relay.** Write a short plan in this file for a small web service with POST /voice (audio in, transcript posted to Discord) and GET /feed (recent channel messages for the watch). The Discord token lives only on the relay.
+2.  **Phase 4: Watch talks to the relay.** QML polls GET /feed with XMLHttpRequest and a Timer. Reuse asteroid-friday's recorder for voice.
