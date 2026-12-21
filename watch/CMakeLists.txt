@@ -9,7 +9,7 @@ set(CMAKE_AUTORCC ON)
 find_package(Qt6 REQUIRED COMPONENTS Core Gui Quick Network)
 
 add_executable(watchcord
-    src/ui_main.cpp
+    src/main.cpp
     src/ui_bridge.h
     src/resources.qrc
 )
