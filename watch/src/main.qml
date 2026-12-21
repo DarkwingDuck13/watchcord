@@ -1,31 +1,44 @@
-import QtQuick 2.15
-import QtQuick.Controls 2.15
-import QtQuick.Layouts 1.15
+import QtQuick 2.0
+import QtQuick.Controls 2.0
+import org.asteroid.controls 2.0
 
 Application {
-    id: root
+    id: app
     visible: true
     width: 400
     height: 400
 
-    ListView {
-        id: messageList
+    Rectangle {
         anchors.fill: parent
-        anchors.margins: 20
-        model: ListModel {
-            ListElement { text: "Message 1" }
-            ListElement { text: "Message 2" }
-            ListElement { text: "Message 3" }
-            ListElement { text: "Message 4" }
-            ListElement { text: "Message 5" }
+        color: "#1a1a1a"
+        radius: 200
+
+        ListModel {
+            id: messageModel
+            ListElement { text: "Hello! Welcome to Watchcord." }
+            ListElement { text: "Press hold-to-talk to start." }
+            ListElement { text: "Listening..." }
+            ListElement { text: "Processing audio..." }
+            ListElement { text: "Message sent!" }
         }
-        delegate: Text {
-            text: model.text
-            padding: 10
-            horizontalAlignment: Text.AlignHCenter
+
+        ListView {
+            anchors.fill: parent
+            anchors.margins: 20
+            model: messageModel
+            delegate: Text {
+                text: modelData
+                font.pixelSize: 16
+                color: "white"
+                padding: 5
+            }
+            clip: true
+            highlightRangeStart: 0
+            highlightRangeEnd: 4
+            // Auto-scroll logic for the newest message
+            onCountChanged: {
+                currentIndex = count - 1
+            }
         }
-        clip: true
-        currentIndex: messageList.count - 1
     }
 }
-""",repo:
