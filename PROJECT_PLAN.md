@@ -24,6 +24,14 @@ Watchcord is a Discord bridge designed for Asteroid OS. It allows users to conve
 - **Phase 1: Complete.** Green build achieved with fake data. QML layout is set, CMakeLists is cleaned, and basic directory structure is ready.
 - **Phase 2: Complete.** Python logic for `bot_handler.py` (async) and `bridge_logic.py` (STT + Bot integration) is implemented.
 
-## Next Steps
-1.  **Phase 3: Plan the Relay.** Write a short plan in this file for a small web service with POST /voice (audio in, transcript posted to Discord) and GET /feed (recent channel messages for the watch). The Discord token lives only on the relay.
-2.  **Phase 4: Watch talks to the relay.** QML polls GET /feed with XMLHttpRequest and a Timer. Reuse asteroid-friday's recorder for voice.
+## Phase 3: The Relay Service (Planning & Basics)
+*Goal: Create a small web service to act as the middleman.*
+
+**Core Requirements:**
+- **POST /voice:** Accepts raw audio bytes $\rightarrow$ sends to STT engine $\rightarrow$ gets transcript $\rightarrow$ sends to Discord via `bot_handler`.
+- **GET /feed:** Returns the last $N$ messages from the specific Discord channel for the scrolling buffer.
+- **State:** The relay holds the Discord Token so the watch/phone doesn't have to.
+
+## Phase 4: Watch talks to the relay
+- QML polls GET /feed with XMLHttpRequest and a Timer
+- Reuse asteroid-friday's recorder for voice
